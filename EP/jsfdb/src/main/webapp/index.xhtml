@@ -1,0 +1,97 @@
+<html xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core">
+<body>
+
+
+
+<h2>STUDENT</h2>
+<h:form>
+ID: <h:inputText value="#{s.id}" id = "s1" />
+<h:message for="t1"/>
+Name: <h:inputText value="#{s.name}" id = "s2" />
+<h:message for="t2"/>
+CGPA: <h:inputText value="#{s.gcpa}" id = "s3"  />
+T_ID: <h:inputText value="#{s.t_id}" id = "s4"  />
+<h:commandButton action="#{s.insert()}" value="INSERT" />
+<h:commandButton action="#{s.update()}" value="UPDATE" />
+<h:commandButton action="#{s.remove()}" value="REMOVE" />
+<h:commandButton action="#{s.findAll()}" value="RETERIVE" />
+<br/>
+
+
+<h3>List of Student Data</h3>
+ <h:dataTable value="#{s.l}" var="student">
+     <h:column>
+         <f:facet name="header">ID</f:facet>
+         #{student.id}
+     </h:column>
+     <h:column>
+         <f:facet name="header">Name</f:facet>
+         #{student.name}
+     </h:column>
+     <h:column>
+         <f:facet name="header">CGPA</f:facet>
+         #{student.cgpa}
+     </h:column>
+     <h:column>
+         <f:facet name="header">T_ID</f:facet>
+         #{student.t_id}
+     </h:column>
+ </h:dataTable>
+<hr/>
+
+
+
+
+
+
+<h2>REST API</h2>
+<h:commandButton action="second" value="REST SERVICE" />
+<h:commandButton action="#{s.callDelete()}" value="CALL DELETE" />
+<h:commandButton action="#{s.callPut()}" value="CALL PUT" />
+</h:form>
+#{s.restapi_result}
+
+
+
+
+
+
+
+
+
+<hr/>
+<h2>TEACHER</h2>
+<h:form>
+ID: <h:inputText value="#{t.t_id}" id = "t1" />
+<h:message for="t1"/>
+Name: <h:inputText value="#{t.t_name}" id = "t2" />
+<h:message for="t2"/>
+<h:commandButton action="#{t.insert()}" value="INSERT" />
+<h:commandButton action="#{t.update()}" value="UPDATE" />
+<h:commandButton action="#{t.remove()}" value="REMOVE" />
+<h:commandButton action="#{t.findAll()}" value="RETERIVE" />
+<br/>
+
+<h3>List of Teacher Data</h3>
+ <h:dataTable value="#{t.l}" var="teacher">
+     <h:column>
+         <f:facet name="header">ID</f:facet>
+         #{teacher.t_id}
+     </h:column>
+     <h:column>
+         <f:facet name="header">Name</f:facet>
+         #{teacher.t_name}
+     </h:column>
+ </h:dataTable>
+<hr/>
+<h2>JMS SERVICE</h2>
+
+Message: <h:inputText value="#{s.msg}" />
+<h:commandButton action="#{s.sender()}" value="SEND MESSAGE" />
+<h:commandButton action="#{s.reciever()}" value="RECIEVE MESSAGE" />
+<br/>
+#{s.jms_result}
+</h:form>
+</body>
+</html>

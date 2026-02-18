@@ -1,0 +1,26 @@
+<html xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>Calculator</title>
+</h:head>
+<h:body>
+    <h:form>
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Number 1:" />
+            <h:inputText value="#{b1.number1}" />
+            <h:outputLabel value="Number 2:" />
+            <h:inputText value="#{b1.number2}" />
+      
+            
+            <h:outputLabel value="Operation:" />
+            <h:selectOneMenu value="#{b1.operation}">
+                <f:selectItem itemValue="add" itemLabel="Addition" />
+                <f:selectItem itemValue="sub" itemLabel="Subtraction" />
+            </h:selectOneMenu>
+        </h:panelGrid>
+
+        <h:commandButton value="Calculate" action="#{b1.calculate}" />
+        <h:outputText value="#{b1.result}" />
+    </h:form>
+</h:body>
+</html>

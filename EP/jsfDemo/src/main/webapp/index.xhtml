@@ -1,0 +1,18 @@
+<html xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core">
+<body>
+<h2>CALCULATOR</h2>
+<h:form>
+
+
+<h:inputText value="#{b1.n1}" />
+<h:inputText value="#{b1.n2}" />
+<h:commandButton action="#{b1.add()}" value="ADD" />
+<h:commandButton action="#{b1.sub()}" value="SUB" />
+<br/>
+RESULT : #{b1.res}
+
+
+</h:form>
+</body>
+</html>
